@@ -279,6 +279,8 @@ function loop(ts) {
       current.y++;
     } else {
       lockPiece();
+      // endGame() no puede cancelar el frame en curso: no programar otro
+      if (gameOver) return;
     }
   }
   draw();
