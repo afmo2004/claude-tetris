@@ -52,7 +52,11 @@ jobs:
                No crees labels nuevos. No quites labels que ya tenga el issue.
                Si ninguno encaja, no añadas ninguno y dilo en el diagnóstico.
             4. Escribe el diagnóstico en el archivo `triage.md`, en la raíz del workspace.
-               Usa Markdown, en español, con exactamente estas secciones (encabezados `###`):
+               Su contenido se publica como comentario del issue, así que debe estar en
+               formato Markdown compatible con GitHub (GitHub Flavored Markdown): encabezados,
+               listas, `código` en línea y bloques de código con su lenguaje. No uses HTML ni
+               envuelvas todo el documento en un bloque de código.
+               Escríbelo en español, con exactamente estas secciones (encabezados `###`):
                - Resumen: qué pide o reporta el issue, en 2-3 frases.
                - Tipo: bug, mejora, pregunta, documentación u otro.
                - Áreas afectadas: archivos y funciones, con referencias `archivo:línea`.
