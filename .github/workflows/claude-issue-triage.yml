@@ -1,20 +1,11 @@
-name: Claude Issue Triage
+name: Claude Issue Formatter
 
 on:
   issues:
     types: [opened, edited]
 
-concurrency:
-  group: triage-${{ github.event.issue.number }}
-  cancel-in-progress: true
-
 jobs:
-  triage:
-    # Solo issues nuevos, o ediciones del título/cuerpo hechas por humanos.
-    if: |
-      github.event.sender.type != 'Bot' &&
-      (github.event.action == 'opened' ||
-       (github.event.action == 'edited' && (github.event.changes.title || github.event.changes.body)))
+  format-issue:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,15 +17,11 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Analizar issue con Claude
-        id: claude
+      - name: Format issue with Claude
         uses: anthropics/claude-code-action@v1
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          claude_args: '--allowedTools "Read,Glob,Grep,Write,Bash(gh label list:*),Bash(gh issue view:*),Bash(gh issue edit:*)"'
+          claude_args: "--allowedTools Bash(gh issue *)"
           prompt: |
             Eres el responsable de triage del repositorio ${{ github.repository }}, un Tetris
             en JavaScript vanilla con HTML5 Canvas. Analiza el issue #${{ github.event.issue.number }}.
@@ -52,11 +39,7 @@ jobs:
                No crees labels nuevos. No quites labels que ya tenga el issue.
                Si ninguno encaja, no añadas ninguno y dilo en el diagnóstico.
             4. Escribe el diagnóstico en el archivo `triage.md`, en la raíz del workspace.
-               Su contenido se publica como comentario del issue, así que debe estar en
-               formato Markdown compatible con GitHub (GitHub Flavored Markdown): encabezados,
-               listas, `código` en línea y bloques de código con su lenguaje. No uses HTML ni
-               envuelvas todo el documento en un bloque de código.
-               Escríbelo en español, con exactamente estas secciones (encabezados `###`):
+               Usa Markdown, en español, con exactamente estas secciones (encabezados `###`):
                - Resumen: qué pide o reporta el issue, en 2-3 frases.
                - Tipo: bug, mejora, pregunta, documentación u otro.
                - Áreas afectadas: archivos y funciones, con referencias `archivo:línea`.
