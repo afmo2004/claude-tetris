@@ -29,3 +29,9 @@ Toda la lógica está en `game.js`, un script clásico (no un módulo ES) que se
 - `game.js` busca los elementos por `id` al cargar: renombrar un `id` en el HTML rompe el script.
 - La velocidad inicial de `1000` ms aparece en `init()` y en la fórmula de `clearLines()`: hay que cambiar ambas.
 - Los textos de interfaz y el README están en español.
+
+## Tema claro/oscuro
+
+- Los colores de `style.css` son variables CSS en `:root` (oscuro, por defecto) y `[data-theme="light"]` sobre `<html>`. Un color nuevo debe añadirse en ambos bloques.
+- `setTheme()` en `game.js` aplica el tema, cambia `palette` (`COLORS` / `COLORS_LIGHT`, mismos índices 1–7), cachea `--grid` para `drawGrid()`, guarda la elección en `localStorage` y repinta `draw()`/`drawNext()`. El tema no se reinicia en `init()`.
+- El botón `#theme-toggle` hace `blur()` tras el clic para que `Space` siga siendo caída.
