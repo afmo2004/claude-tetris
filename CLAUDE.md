@@ -28,4 +28,5 @@ Toda la lógica está en `game.js`, un script clásico (no un módulo ES) que se
 - `#next-canvas` mide 120 px porque `drawNext()` centra las piezas en una cuadrícula de 4 × 4 con celdas de `NB = 30` (constante local).
 - `game.js` busca los elementos por `id` al cargar: renombrar un `id` en el HTML rompe el script.
 - La velocidad inicial de `1000` ms aparece en `init()` y en la fórmula de `clearLines()`: hay que cambiar ambas.
+- Temas: los colores de la UI son variables CSS en `style.css` (`:root` oscuro, `[data-theme="light"]` claro). El canvas no las hereda: `game.js` lee `--grid` en `setTheme()` y usa `COLORS_LIGHT` (mismos índices 1–7 que `COLORS`) en el tema claro. El tema se inicializa una vez al cargar (fuera de `init()`) y persiste en `localStorage`.
 - Los textos de interfaz y el README están en español.
